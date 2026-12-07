@@ -134,7 +134,7 @@ def article_page(cfg, a):
     dt = parse_slot(a["slot"])
     c = a.get("cover")
     cover = ""
-    if c and c.get("exists"):
+    if c and c.get("exists") and not a.get("inline_cover"):
         dims = ' width="%d" height="%d"' % (c["width"], c["height"]) if c.get("width") else ""
         cover = '<figure><img src="%simg/%s"%s alt="%s"/></figure>' % (
             cfg["base_url"], c["file"], dims, html.escape(a["title"]))
